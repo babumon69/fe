@@ -1,0 +1,363 @@
+1. Handle missing values in column(s) of a dataset Fill missing values with mean,
+median, or mode for columns like 'Age', 'Height', 'Weight', 'Grade'.
+
+Program:
+
+import pandas as pd
+import numpy as np
+from scipy import stats
+data = {
+ 'Age': [25, np.nan, 30, 22, np.nan],
+ 'Height': [160, 170, np.nan, 165, 155],
+ 'Weight': [55, 60, 58, np.nan, 53],
+ 'Grade': ['A', 'B', np.nan, 'A', 'C']
+}
+df = pd.DataFrame(data)
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+df['Height'].fillna(df['Height'].median(), inplace=True)
+df['Weight'].fillna(stats.mode(df['Weight'], keepdims=True)[0][0],
+inplace=True)
+df['Grade'].fillna(df['Grade'].mode()[0], inplace=True)
+print(df)
+
+----------------------------------------------------------------------------------------
+
+2. Clean a dataset by identifying and removing invalid data entries.
+For example, a dataset having 'Name', 'Gender', and 'Age' where 'Name' contains
+'invalid data'.
+
+Program:
+
+import pandas as pd
+data = {
+ 'Name': ['Alice', 'Bob', 'invalid', 'David'],
+ 'Gender': ['F', 'M', 'M', 'M'],
+ 'Age': [25, 30, 22, 28]
+}
+df = pd.DataFrame(data)
+df_cleaned = df[df['Name'] != 'invalid']
+print(df_cleaned)
+
+----------------------------------------------------------------------------------------
+
+3. Scale numerical features using Min-Max normalization.
+Apply Min-Max normalization to columns like 'Height', 'Weight'
+
+Program:
+
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler
+data = {'Height': [160, 170, 180, 150], 'Weight': [55, 65, 75, 50]}
+df = pd.DataFrame(data)
+scaler = MinMaxScaler()
+df_scaled = pd.DataFrame(scaler.fit_transform(df), columns=df.columns)
+print(df_scaled)
+
+----------------------------------------------------------------------------------------
+
+4. Perform exploratory data analysis and visualize data distributions using
+histograms and boxplots.
+Visualize a column's distribution using histograms and boxplots.
+
+Program:
+
+import pandas as pd
+import matplotlib.pyplot as plt
+data = {'Marks': [45, 67, 89, 56, 76, 88, 92, 50, 60, 73]}
+df = pd.DataFrame(data)
+df['Marks'].plot(kind='hist', title='Histogram')
+plt.show()
+# Boxplot
+df.boxplot(column='Marks')
+plt.title('Boxplot')
+plt.show()
+
+----------------------------------------------------------------------------------------
+
+5. Compute and visualize the correlation matrix of a dataset with 2 or more
+columns.
+Generate and display a correlation heatmap.
+
+Program:
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+data = {'Math': [80, 85, 78, 92], 'Science': [83, 88, 84, 95], 'English':
+[78, 79, 74, 85]}
+df = pd.DataFrame(data)
+corr = df.corr()
+sns.heatmap(corr, annot=True, cmap='coolwarm')
+plt.title('Correlation Matrix')
+plt.show()
+
+----------------------------------------------------------------------------------------
+
+6. Bin numerical data into discrete intervals Convert continuous data like age into
+bins.
+
+Program:
+
+import pandas as pd
+data = {'Age': [5, 12, 17, 24, 35, 45, 60]}
+df = pd.DataFrame(data)
+bins = [0, 12, 18, 35, 60]
+labels = ['Child', 'Teen', 'Young Adult', 'Adult']
+df['AgeGroup'] = pd.cut(df['Age'], bins=bins, labels=labels,
+right=False)
+print(df)
+
+----------------------------------------------------------------------------------------
+
+7. Create polynomial and interaction features from numerical data.
+Use PolynomialFeatures to expand feature set.
+
+Program:
+
+import pandas as pd
+from sklearn.preprocessing import PolynomialFeatures
+data = {'X': [1, 2, 3, 4], 'Y': [2, 3, 4, 5]}
+df = pd.DataFrame(data)
+poly = PolynomialFeatures(degree=2, interaction_only=False,
+include_bias=False)
+result = poly.fit_transform(df)
+print(result)
+
+----------------------------------------------------------------------------------------
+
+8. Apply logarithmic transformation to skewed numerical features.
+Apply log transform to reduce skewness in a 'Distance' column.
+
+Program: 
+
+import pandas as pd
+import numpy as np
+data = {'Distance': [10, 50, 100, 200, 500]}
+df = pd.DataFrame(data)
+df['LogDistance'] = np.log(df['Distance'])
+print(df)
+
+----------------------------------------------------------------------------------------
+
+9. One-hot encoding on categorical features
+
+Program:
+
+import pandas as pd
+data = {
+ 'Category': ['Good', 'Better', 'Best', 'Good', 'Best'],
+ 'Gender': ['Male', 'Female', 'Female', 'Male', 'Female']
+}
+df = pd.DataFrame(data)
+print("Original DataFrame:")
+print(df)
+encoded_df = pd.get_dummies(df, columns=['Category', 'Gender'])
+print("\nOne-Hot Encoded DataFrame:")
+print(encoded_df)
+
+----------------------------------------------------------------------------------------
+
+10. Text preprocessing – Tokenization
+
+Program:
+
+import pandas as pd
+from nltk.tokenize import word_tokenize
+import nltk
+nltk.download('punkt')
+data = {'Text': ['I love Python programming.']}
+df = pd.DataFrame(data)
+df['Tokens'] = df['Text'].apply(word_tokenize)
+print(df)
+
+----------------------------------------------------------------------------------------
+
+11. Text preprocessing – Stemming
+
+Program:
+
+import pandas as pd
+from nltk.stem import PorterStemmer
+from nltk.tokenize import word_tokenize
+import nltk
+nltk.download('punkt')
+stemmer = PorterStemmer()
+data = {'Text': ['Loving the coded messages from coders.']}
+df = pd.DataFrame(data)
+df['Stemmed'] = df['Text'].apply(lambda x: [stemmer.stem(word) for word in
+word_tokenize(x)])
+print(df)
+
+----------------------------------------------------------------------------------------
+
+12. Text preprocessing – Lemmatization
+
+Program:
+
+import pandas as pd
+from nltk.stem import WordNetLemmatizer
+from nltk.tokenize import word_tokenize
+import nltk
+nltk.download('punkt')
+nltk.download('wordnet')
+lemmatizer = WordNetLemmatizer()
+data = {'Text': ['The leaves are falling from the tree.']}
+df = pd.DataFrame(data)
+df['Lemmatized'] = df['Text'].apply(lambda x: [lemmatizer.lemmatize(word) for word in
+word_tokenize(x)])
+print(df)
+
+----------------------------------------------------------------------------------------
+
+13. Convert text data into Bag-of-Words (BoW)
+
+Program:
+
+from sklearn.feature_extraction.text import CountVectorizer
+texts = ['I love coding', 'coding is fun', 'I love Python']
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(texts)
+print(vectorizer.get_feature_names_out())
+print(X.toarray())
+
+----------------------------------------------------------------------------------------
+
+14. Apply TF-IDF transformation
+
+Program:
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+texts = ['I love coding', 'coding is fun', 'I love Python']
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(texts)
+print(vectorizer.get_feature_names_out())
+print(X.toarray())
+
+----------------------------------------------------------------------------------------
+
+15. Perform image augmentation resizing for a set of images
+
+Program:
+
+import cv2
+import matplotlib.pyplot as plt
+# Load image
+img = cv2.imread('ai.webp')
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+# Resize to 100x100
+resized_img = cv2.resize(img_rgb, (100, 100))
+# Display original and resized image
+fig, axs = plt.subplots(1, 2, figsize=(10, 5))
+axs[0].imshow(img_rgb)
+axs[0].set_title('Original')
+axs[1].imshow(resized_img)
+axs[1].set_title('Resized (100x100)')
+plt.show()
+
+----------------------------------------------------------------------------------------
+
+16. Perform image augmentation normalization for a set of images.
+
+Program:
+
+import matplotlib.pyplot as plt
+import numpy as np
+from PIL import Image
+# Load image and convert to NumPy array
+img = Image.open('your_image.jpg')
+img_array = np.array(img)
+# Normalize
+normalized_img = img_array / 255.0
+# Display original and normalized image
+fig, axs = plt.subplots(1, 2, figsize=(10, 5))
+axs[0].imshow(img_array)
+axs[0].set_title('Original')
+axs[1].imshow(normalized_img)
+axs[1].set_title('Normalized')
+plt.show()
+
+----------------------------------------------------------------------------------------
+
+17. Perform image augmentation rotation for a set of images
+
+Program:
+
+from PIL import Image
+import matplotlib.pyplot as plt
+img = Image.open('your_image.jpg')
+# Rotate by 45 degrees
+rotated_img = img.rotate(45)
+# Display original and rotated image
+fig, axs = plt.subplots(1, 2, figsize=(10, 5))
+axs[0].imshow(img)
+axs[0].set_title('Original')
+axs[1].imshow(rotated_img)
+axs[1].set_title('Rotated 45°')
+plt.show()
+
+----------------------------------------------------------------------------------------
+
+18. Perform image augmentation translation for a set of images.
+
+Program:
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+img = cv2.imread('JERRY.webp')
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+# Translation matrix: shift right 100px, down 50px
+M = np.float32([[1, 0, 100], [0, 1, 50]])
+translated_img = cv2.warpAffine(img_rgb, M, (img.shape[1] + 100, img.shape[0] + 50))
+# Display
+fig, axs = plt.subplots(1, 2, figsize=(12, 6))
+axs[0].imshow(img_rgb)
+axs[0].set_title('Original')
+axs[1].imshow(translated_img)
+axs[1].set_title('Translated (100px right, 50px down)')
+plt.show()
+
+----------------------------------------------------------------------------------------
+
+19. Decompose a time series into trend, seasonal, and residual components for a
+dataset with a column 'TimeSeries'.
+
+Program:
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from statsmodels.tsa.seasonal import seasonal_decompose
+# Sample time series
+data = {'TimeSeries': [120, 130, 125, 145, 155, 160, 170, 180, 190, 200]}
+df = pd.DataFrame(data)
+df['Date'] = pd.date_range(start='2023-01-01', periods=len(df), freq='M')
+df.set_index('Date', inplace=True)
+result = seasonal_decompose(df['TimeSeries'], model='additive', period=3)
+result.plot()
+plt.show()
+
+----------------------------------------------------------------------------------------
+
+20.Perform Principal Component Analysis (PCA) on a dataset and visualize the first
+two principal components.
+
+Program:
+
+import pandas as pd
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+# Sample data
+data = {'X': [2.5, 0.5, 2.2, 1.9, 3.1], 'Y': [2.4, 0.7, 2.9, 2.2, 3.0]}
+df = pd.DataFrame(data)
+# Normalize
+scaler = StandardScaler()
+scaled = scaler.fit_transform(df)
+# PCA
+pca = PCA(n_components=2)
+components = pca.fit_transform(scaled)
+plt.scatter(components[:, 0], components[:, 1])
+plt.xlabel('PC1')
+plt.ylabel('PC2')
+plt.title('PCA - First 2 Components')
+plt.show()
